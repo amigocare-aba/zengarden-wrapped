@@ -1,146 +1,160 @@
 {
   "month": "November 2026",
   "current_week": null,
-  "date_range": "Nov 1 – Nov 21",
-  "updated_at": "2026-11-22",
+  "date_range": "Nov 1 – Nov 28",
+  "updated_at": "2026-11-29",
   "weeks": [],
   "cumulative": [
     {
       "name": "Jamie Chavez",
       "points": 198,
       "role": "RBT",
-      "this_week": 73,
+      "this_week": 0,
       "bonus_pts": 0
     },
     {
       "name": "Jerusha Daniel",
-      "points": 135,
+      "points": 138,
       "role": "RBT",
-      "this_week": 22,
+      "this_week": 3,
       "bonus_pts": 0
     },
     {
       "name": "Razelle Abogadie",
-      "points": 107,
+      "points": 112,
       "role": "RBT",
-      "this_week": 27,
-      "bonus_pts": 0
-    },
-    {
-      "name": "Aafia Syed",
-      "points": 82,
-      "role": "RBT",
-      "this_week": 0,
-      "bonus_pts": 0
-    },
-    {
-      "name": "Laura Outland",
-      "points": 48,
-      "role": "RBT",
-      "this_week": 33,
-      "bonus_pts": 0
-    },
-    {
-      "name": "Jessica Blanco",
-      "points": 47,
-      "role": "RBT",
-      "this_week": 17,
-      "bonus_pts": 0
-    },
-    {
-      "name": "Pierre",
-      "points": 40,
-      "role": "BCBA",
       "this_week": 5,
       "bonus_pts": 0
     },
     {
-      "name": "Yolanda Rodriguez",
-      "points": 36,
+      "name": "Aafia Syed",
+      "points": 94,
       "role": "RBT",
-      "this_week": 15,
+      "this_week": 12,
       "bonus_pts": 0
     },
     {
-      "name": "Lizzie Maldonado",
-      "points": 30,
+      "name": "Jessica Blanco",
+      "points": 59,
       "role": "RBT",
-      "this_week": 6,
+      "this_week": 12,
       "bonus_pts": 0
     },
     {
-      "name": "Alex Arevalo",
-      "points": 29,
-      "role": "Leadership",
-      "this_week": 0,
-      "bonus_pts": 0
-    },
-    {
-      "name": "Kimberly Lemus",
-      "points": 24,
+      "name": "Pierre",
+      "points": 57,
       "role": "BCBA",
-      "this_week": 6,
+      "this_week": 17,
       "bonus_pts": 0
     },
     {
-      "name": "Jeffrey Nsubuga",
-      "points": 24,
+      "name": "Laura Outland",
+      "points": 55,
       "role": "RBT",
       "this_week": 7,
       "bonus_pts": 0
     },
     {
+      "name": "Yolanda Rodriguez",
+      "points": 44,
+      "role": "RBT",
+      "this_week": 8,
+      "bonus_pts": 0
+    },
+    {
+      "name": "Kimberly Lemus",
+      "points": 37,
+      "role": "BCBA",
+      "this_week": 13,
+      "bonus_pts": 0
+    },
+    {
+      "name": "Alex Arevalo",
+      "points": 36,
+      "role": "Leadership",
+      "this_week": 7,
+      "bonus_pts": 0
+    },
+    {
+      "name": "Lizzie Maldonado",
+      "points": 36,
+      "role": "RBT",
+      "this_week": 6,
+      "bonus_pts": 0
+    },
+    {
+      "name": "Jeffrey Nsubuga",
+      "points": 27,
+      "role": "RBT",
+      "this_week": 3,
+      "bonus_pts": 0
+    },
+    {
       "name": "Chellsea Garbutt",
-      "points": 20,
+      "points": 25,
+      "role": "RBT",
+      "this_week": 5,
+      "bonus_pts": 0
+    },
+    {
+      "name": "Jerzel Alvarado",
+      "points": 22,
       "role": "RBT",
       "this_week": 5,
       "bonus_pts": 0
     },
     {
       "name": "Melitza",
-      "points": 18,
+      "points": 20,
       "role": "RBT",
-      "this_week": 4,
-      "bonus_pts": 0
-    },
-    {
-      "name": "Jerzel Alvarado",
-      "points": 17,
-      "role": "RBT",
-      "this_week": 6,
+      "this_week": 2,
       "bonus_pts": 0
     },
     {
       "name": "Andre Perret Giesecke",
       "points": 16,
       "role": "BCBA",
-      "this_week": 4,
+      "this_week": 0,
+      "bonus_pts": 0
+    },
+    {
+      "name": "Marisol Cabrera",
+      "points": 14,
+      "role": "RBT",
+      "this_week": 11,
+      "bonus_pts": 0
+    },
+    {
+      "name": "Melissa Barrera",
+      "points": 13,
+      "role": "RBT",
+      "this_week": 5,
+      "bonus_pts": 0
+    },
+    {
+      "name": "Emily Chesbrough",
+      "points": 12,
+      "role": "BCBA",
+      "this_week": 10,
+      "bonus_pts": 0
+    },
+    {
+      "name": "Mimi Theodore",
+      "points": 10,
+      "role": "Leadership",
+      "this_week": 1,
       "bonus_pts": 0
     },
     {
       "name": "Jennifer Leiva",
       "points": 10,
       "role": "RBT",
-      "this_week": 1,
+      "this_week": 0,
       "bonus_pts": 0
     },
     {
       "name": "Samantha Collazo",
       "points": 10,
-      "role": "RBT",
-      "this_week": 2,
-      "bonus_pts": 0
-    },
-    {
-      "name": "Mimi Theodore",
-      "points": 9,
-      "role": "Leadership",
-      "this_week": 5,
-      "bonus_pts": 0
-    },
-    {
-      "name": "Melissa Barrera",
-      "points": 8,
       "role": "RBT",
       "this_week": 0,
       "bonus_pts": 0
@@ -150,6 +164,20 @@
       "points": 7,
       "role": "Admin",
       "this_week": 0,
+      "bonus_pts": 0
+    },
+    {
+      "name": "Cristian Pereira",
+      "points": 5,
+      "role": "RBT",
+      "this_week": 5,
+      "bonus_pts": 0
+    },
+    {
+      "name": "Ana Plaza",
+      "points": 5,
+      "role": "RBT",
+      "this_week": 5,
       "bonus_pts": 0
     },
     {
@@ -174,8 +202,8 @@
       "bonus_pts": 0
     },
     {
-      "name": "Marisol Cabrera",
-      "points": 3,
+      "name": "Pamela martinez gonzalez",
+      "points": 4,
       "role": "RBT",
       "this_week": 2,
       "bonus_pts": 0
@@ -184,20 +212,6 @@
       "name": "Shelby Quigley",
       "points": 2,
       "role": "Leadership",
-      "this_week": 0,
-      "bonus_pts": 0
-    },
-    {
-      "name": "Pamela martinez gonzalez",
-      "points": 2,
-      "role": "RBT",
-      "this_week": 0,
-      "bonus_pts": 0
-    },
-    {
-      "name": "Emily Chesbrough",
-      "points": 2,
-      "role": "BCBA",
       "this_week": 0,
       "bonus_pts": 0
     },
