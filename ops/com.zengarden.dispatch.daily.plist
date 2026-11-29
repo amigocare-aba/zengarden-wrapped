@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Punctual trigger for the daily/weekly/monthly runner. Times are
+         LOCAL (Eastern on the mini), so posts land at the same wall-clock
+         time year-round — no DST cron edits, unlike the UTC crons. -->
+    <key>Label</key>
+    <string>com.zengarden.dispatch.daily</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/alexarevalo/Desktop/Zen Garden/ops/dispatch_tick.sh</string>
+        <string>weekly-points.yml</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>7</integer></dict>
+        <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>37</integer></dict>
+        <dict><key>Hour</key><integer>16</integer><key>Minute</key><integer>7</integer></dict>
+        <dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>37</integer></dict>
+    </array>
+    <key>StandardOutPath</key>
+    <string>/Users/alexarevalo/Library/Logs/zengarden-dispatch-daily.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/alexarevalo/Library/Logs/zengarden-dispatch-daily.log</string>
+</dict>
+</plist>

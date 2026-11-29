@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Punctual trigger for the welcome-card runner. These times ARE the
+         send-time experiment's windows, so they must fire on the minute —
+         GitHub's cron (4-7h late all November) stays as backup only.
+         Times are LOCAL (Eastern on the mini). -->
+    <key>Label</key>
+    <string>com.zengarden.dispatch.welcome</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/alexarevalo/Desktop/Zen Garden/ops/dispatch_tick.sh</string>
+        <string>welcome.yml</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>31</integer></dict>
+        <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>1</integer></dict>
+        <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>7</integer></dict>
+        <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>52</integer></dict>
+        <dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>7</integer></dict>
+        <dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>52</integer></dict>
+    </array>
+    <key>StandardOutPath</key>
+    <string>/Users/alexarevalo/Library/Logs/zengarden-dispatch-welcome.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/alexarevalo/Library/Logs/zengarden-dispatch-welcome.log</string>
+</dict>
+</plist>
