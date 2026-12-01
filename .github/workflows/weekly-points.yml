@@ -177,6 +177,25 @@ jobs:
           echo "::error::Pages never picked up the new JSON (expected updated_at=$EXPECTED)"
           exit 1
 
+      - name: Verify rewards form is open (monthly post only)
+        # The Wrapped post links the exchange form. An Apps Script is
+        # supposed to reopen it on the 1st (exchange_form_apps_script.gs);
+        # if that ever breaks again, fail the run so the alert email goes
+        # out instead of a dead link riding silently in the post.
+        if: ${{ inputs.dry_run != true && steps.run.outcome == 'success' }}
+        run: |
+          ACTION=$(python3 -c "import json;print(json.load(open('run_status.json')).get('action',''))" 2>/dev/null || echo "")
+          if [ "$ACTION" != "monthly" ]; then echo "Not a monthly post — skipping form check"; exit 0; fi
+          URL=$(python3 -c "import json;print(json.load(open('run_status.json')).get('form_url',''))")
+          if [ -z "$URL" ]; then echo "::warning::monthly run_status has no form_url"; exit 0; fi
+          FINAL=$(curl -s -o /dev/null -w "%{url_effective}" -L "$URL" || echo "curl_failed")
+          echo "Form resolves to: $FINAL"
+          case "$FINAL" in
+            *closedform*) echo "::error::Rewards form is CLOSED — today's Wrapped post links a dead form. Reopen it (Responses toggle) and check the reopen trigger in exchange_form_apps_script.gs"; exit 1;;
+            *viewform*)   echo "✅ Rewards form is open";;
+            *)            echo "::warning::Could not confirm form state (landed on: $FINAL)";;
+          esac
+
       - name: Fail job if script failed
         # The run step used continue-on-error so run_status.json could be
         # committed. Re-fail here so the Actions UI shows red for the run.
