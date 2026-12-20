@@ -1,6 +1,10 @@
 {
-  "last_run": "2026-12-19T21:16:37-05:00",
-  "status": "no_op",
-  "reason": "nothing_due",
-  "date": "2026-12-19"
+  "last_run": "2026-12-20T14:58:42-05:00",
+  "status": "success",
+  "action": "weekly",
+  "month": "December 2026",
+  "date_range": "Dec 1 – Dec 19",
+  "people_scored": 26,
+  "total_points": 488,
+  "group_activities_found": 3
 }
