@@ -174,7 +174,5 @@
       "Zendy Wilson"
     ]
   },
-  "board_exclude_usernames": [
-    "socials"
-  ]
+  "board_exclude_usernames": []
 }
