@@ -409,6 +409,24 @@ def get_channel_id(client, name):
     raise Exception(f"Channel '{name}' not found")
 
 
+def _board_excluded_usernames():
+    """Shared non-person logins (e.g. the brand 'socials' account) that must
+    never appear on a wellness board, listed in weekly_config.json."""
+    try:
+        with open(CONFIG_FILE) as f:
+            return set(json.load(f).get("board_exclude_usernames", []))
+    except (OSError, json.JSONDecodeError):
+        return set()
+
+
+def _member_display_name(u):
+    """Deactivated members often lose the top-level real_name field but keep
+    their profile — fall back through it before settling for the username."""
+    profile = u.get("profile") or {}
+    return (u.get("real_name") or profile.get("real_name")
+            or profile.get("display_name") or u.get("name"))
+
+
 def get_users(client):
     """Every human in the workspace — deactivated accounts INCLUDED. The
     month-end re-score must see people who left mid-month: Dec 2026 erased
@@ -416,12 +434,13 @@ def get_users(client):
     started (the scorer skips messages whose author isn't in this dict),
     shorting 5 more people. Returns (users, active_ids); team-size stats
     use active_ids only."""
+    excluded = _board_excluded_usernames()
     result = _slack_retry(client.users_list, "users.list")
     users, active_ids = {}, set()
     for u in result["members"]:
-        if u["is_bot"] or u["id"] == "USLACKBOT":
+        if u["is_bot"] or u["id"] == "USLACKBOT" or u.get("name") in excluded:
             continue
-        users[u["id"]] = u.get("real_name") or u.get("name")
+        users[u["id"]] = _member_display_name(u)
         if not u["deleted"]:
             active_ids.add(u["id"])
     return users, active_ids

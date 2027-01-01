@@ -173,5 +173,8 @@
       "Nicole Burke",
       "Zendy Wilson"
     ]
-  }
+  },
+  "board_exclude_usernames": [
+    "socials"
+  ]
 }

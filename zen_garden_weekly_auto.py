@@ -272,16 +272,35 @@ def _slack_retry(fn, what, max_retries=4):
             delay *= 2
 
 
+def _board_excluded_usernames():
+    """Shared non-person logins (e.g. the brand 'socials' account) that must
+    never appear on a wellness board, listed in weekly_config.json."""
+    try:
+        with open(CONFIG_FILE) as f:
+            return set(json.load(f).get("board_exclude_usernames", []))
+    except (OSError, json.JSONDecodeError):
+        return set()
+
+
+def _member_display_name(u):
+    """Deactivated members often lose the top-level real_name field but keep
+    their profile — fall back through it before settling for the username."""
+    profile = u.get("profile") or {}
+    return (u.get("real_name") or profile.get("real_name")
+            or profile.get("display_name") or u.get("name"))
+
+
 def get_users(user_client):
     """Fetch workspace users (rate-limit safe) — deactivated accounts INCLUDED,
     so a person who leaves mid-month keeps the points they earned on this
     month's boards (Dec 2026: two departed teammates were erased, and the
     wrapped also dropped every reply credit in the threads they had started)."""
+    excluded = _board_excluded_usernames()
     result = _slack_retry(user_client.users_list, "users.list")
     users = {}
     for u in result["members"]:
-        if not u["is_bot"] and u["id"] != "USLACKBOT":
-            users[u["id"]] = u.get("real_name") or u.get("name")
+        if not u["is_bot"] and u["id"] != "USLACKBOT" and u.get("name") not in excluded:
+            users[u["id"]] = _member_display_name(u)
     return users
 
 
