@@ -244,17 +244,22 @@ def get_channel_id(bot_client, name):
     raise Exception(f"Channel '#{name}' not found.")
 
 
+# Transient Slack errors worth retrying alongside rate limits — a single 5xx
+# must not cost anyone their points.
+_RETRYABLE_ERRS = ("ratelimited", "internal_error", "service_unavailable", "fatal_error")
+
+
 def _slack_retry(fn, what, max_retries=4):
-    """Run a Slack API call; on 'ratelimited', honor Retry-After (bounded)
-    and retry. Non-rate-limit errors raise immediately; persistent rate
-    limits raise after max_retries so failures are loud, never silent."""
+    """Run a Slack API call; retry rate limits (honoring Retry-After, bounded)
+    and transient server errors. Anything else raises immediately; persistent
+    failures raise after max_retries so they are loud, never silent."""
     delay = 5.0
     for attempt in range(1, max_retries + 1):
         try:
             return fn()
         except SlackApiError as e:
             err = e.response.get("error") if getattr(e, "response", None) else ""
-            if err != "ratelimited" or attempt == max_retries:
+            if err not in _RETRYABLE_ERRS or attempt == max_retries:
                 raise
             retry_after = 0
             try:
@@ -262,17 +267,20 @@ def _slack_retry(fn, what, max_retries=4):
             except (AttributeError, TypeError, ValueError):
                 pass
             wait = min(max(retry_after, delay), 60)  # cap so we don't stall CI
-            print(f"⏳ {what} rate-limited (attempt {attempt}/{max_retries}), sleeping {wait:.0f}s")
+            print(f"⏳ {what} {err} (attempt {attempt}/{max_retries}), retrying in {wait:.0f}s")
             time.sleep(wait)
             delay *= 2
 
 
 def get_users(user_client):
-    """Fetch active workspace users (rate-limit safe)."""
+    """Fetch workspace users (rate-limit safe) — deactivated accounts INCLUDED,
+    so a person who leaves mid-month keeps the points they earned on this
+    month's boards (Dec 2026: two departed teammates were erased, and the
+    wrapped also dropped every reply credit in the threads they had started)."""
     result = _slack_retry(user_client.users_list, "users.list")
     users = {}
     for u in result["members"]:
-        if not u["is_bot"] and not u["deleted"] and u["id"] != "USLACKBOT":
+        if not u["is_bot"] and u["id"] != "USLACKBOT":
             users[u["id"]] = u.get("real_name") or u.get("name")
     return users
 
@@ -320,9 +328,9 @@ def get_replies(bot_client, channel_id, thread_ts, oldest_ts, latest_ts):
         return result["messages"][1:]  # skip parent
     except SlackApiError as e:
         err = e.response.get("error") if getattr(e, "response", None) else ""
-        if err == "ratelimited":
-            raise  # exhausted retries — fail loudly, don't undercount
-        return []  # thread_not_found etc. — treat as no replies
+        if err in ("thread_not_found", "message_not_found", "channel_not_found"):
+            return []  # thread genuinely gone — nothing to count
+        raise  # anything else must fail the run, never silently drop replies
 
 
 # ── BONUS GRANTS ───────────────────────────────────────────────────
@@ -625,15 +633,17 @@ def _process_messages_for_points(bot_client, user_client, channel_name, oldest_t
 def run_weekly_leaderboard(args, config, target_month, today, posting_enabled):
     """Post the running-total leaderboard for `target_month` (from month start through yesterday)."""
     month_info = config["months"][target_month]
-    month_start = datetime.strptime(month_info["start"], "%Y-%m-%d")
+    month_start = datetime.strptime(month_info["start"], "%Y-%m-%d").replace(tzinfo=ET)
     yesterday = today - timedelta(days=1)
-    # End is end-of-day yesterday (start-of-day today, exclusive)
-    end_exclusive = datetime.combine(today, datetime.min.time())
+    # End is end-of-day yesterday (start-of-day today, exclusive).
+    # Windows are pinned to ET: naive datetimes on the UTC runner shifted
+    # every boundary 5h (Dec 2026: a Dec 26 9 PM post fell out of the board).
+    end_exclusive = datetime.combine(today, datetime.min.time(), tzinfo=ET)
 
     # "This week" delta = points earned since last Sunday, clamped to month start
     # so early-in-month posts don't count days from the previous month.
     week_start_dt = max(
-        datetime.combine(today - timedelta(days=7), datetime.min.time()),
+        datetime.combine(today - timedelta(days=7), datetime.min.time(), tzinfo=ET),
         month_start,
     )
     week_start_ts = week_start_dt.timestamp()
@@ -769,11 +779,27 @@ def run_monthly_recap(args, config, target_month, today, posting_enabled):
     print(f"🌱 Monthly recap — {target_month}\n")
     print("   Running wrapped extraction...")
     import subprocess
+    # Snapshot the live-scored cumulative BEFORE the extractor runs (the
+    # wrapped re-derives the month from scratch; this is our cross-check).
+    pre_cumulative = {}
+    try:
+        with open(JSON_FILE) as f:
+            weekly_snapshot = json.load(f)
+        if weekly_snapshot.get("month") == target_month:
+            pre_cumulative = {
+                p["name"]: p.get("points", 0)
+                for p in weekly_snapshot.get("cumulative", [])
+            }
+    except (OSError, json.JSONDecodeError):
+        pass
+
     result = subprocess.run(
         ["python3", os.path.join(SCRIPT_DIR, "zen_garden_wrapped_auto.py"),
          "--month", target_month],
         capture_output=True, text=True
     )
+    if result.stdout:
+        print(result.stdout)  # always surface the extractor's log in CI
     if result.returncode != 0:
         print("⚠️  Wrapped extraction failed:")
         print(result.stderr)
@@ -793,6 +819,40 @@ def run_monthly_recap(args, config, target_month, today, posting_enabled):
         sys.exit(1)
     with open(wrapped_json_path) as f:
         wrapped = json.load(f)
+
+    # ── REGRESSION GUARD ─────────────────────────────────────────────
+    # The monthly re-score can only ADD the final partial week on top of what
+    # the Sunday boards already showed. If anyone's month-end total comes out
+    # LOWER than their last posted cumulative, the re-score lost data (Dec
+    # 2026: two departed teammates were erased and replies in their threads
+    # dropped — 7 people shorted 20 pts). Fail BEFORE posting rather than
+    # publish wrong finals.
+    month_board = {p["name"]: p.get("pts", 0) for p in wrapped.get("all_active", [])}
+    print("\n📋 Final board (re-scored):")
+    for p in wrapped.get("all_active", []):
+        print(f"   {p.get('pts', 0):>4}  {p['name']}")
+    if pre_cumulative:
+        regressions = [
+            f"{name}: {month_board.get(name, 0)} < {pts} (last weekly board)"
+            for name, pts in pre_cumulative.items()
+            if month_board.get(name, 0) < pts
+        ]
+        if regressions:
+            print("\n❌ REGRESSION GUARD: month-end totals BELOW the live-scored boards:")
+            for r in regressions:
+                print(f"   ::error::{r}")
+            write_status({
+                "last_run": datetime.now(ET).isoformat(timespec="seconds"),
+                "status": "error",
+                "action": "monthly",
+                "month": target_month,
+                "errors": ["Regression guard: " + "; ".join(regressions)[:800]],
+            })
+            sys.exit(1)
+        print(f"\n🛡️  Regression guard passed ({len(pre_cumulative)} people ≥ last board)")
+    else:
+        print("\n🛡️  Regression guard skipped — no live cumulative for this month "
+              "(re-run after rollover, or first month)")
 
     top3 = wrapped.get("all_active", [])[:3]
     medals = ["🥇", "🥈", "🥉"]

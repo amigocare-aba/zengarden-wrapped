@@ -6,30 +6,172 @@
   "exchange_deadline_day": 8,
   "_note": "NEW MODEL (from July 2026 onward): months are strict calendar months. Points reset on the 1st. Monthly recap posts on day 1 of the next month. Weekly leaderboards on Sundays only include days within the current calendar month. Weeks list is retained for legacy/manual runs but the runtime derives windows from `months`.",
   "months": {
-    "April 2026":     { "start": "2026-04-05", "end": "2026-05-02", "wrapped_post_date": "2026-05-03" },
-    "May 2026":       { "start": "2026-05-01", "end": "2026-05-31", "wrapped_post_date": "2026-06-01" },
-    "June 2026":      { "start": "2026-06-01", "end": "2026-06-30", "wrapped_post_date": "2026-07-01" },
-    "July 2026":      { "start": "2026-07-01", "end": "2026-07-31", "wrapped_post_date": "2026-08-01" },
-    "August 2026":    { "start": "2026-08-01", "end": "2026-08-31", "wrapped_post_date": "2026-09-01" },
-    "September 2026": { "start": "2026-09-01", "end": "2026-09-30", "wrapped_post_date": "2026-10-01" },
-    "October 2026":   { "start": "2026-10-01", "end": "2026-10-31", "wrapped_post_date": "2026-11-01" },
-    "November 2026":  { "start": "2026-11-01", "end": "2026-11-30", "wrapped_post_date": "2026-12-01" },
-    "December 2026":  { "start": "2026-12-01", "end": "2026-12-31", "wrapped_post_date": "2027-01-01" }
+    "April 2026": {
+      "start": "2026-04-05",
+      "end": "2026-05-02",
+      "wrapped_post_date": "2026-05-03"
+    },
+    "May 2026": {
+      "start": "2026-05-01",
+      "end": "2026-05-31",
+      "wrapped_post_date": "2026-06-01"
+    },
+    "June 2026": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "wrapped_post_date": "2026-07-01"
+    },
+    "July 2026": {
+      "start": "2026-07-01",
+      "end": "2026-07-31",
+      "wrapped_post_date": "2026-08-01"
+    },
+    "August 2026": {
+      "start": "2026-08-01",
+      "end": "2026-08-31",
+      "wrapped_post_date": "2026-09-01"
+    },
+    "September 2026": {
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "wrapped_post_date": "2026-10-01"
+    },
+    "October 2026": {
+      "start": "2026-10-01",
+      "end": "2026-10-31",
+      "wrapped_post_date": "2026-11-01"
+    },
+    "November 2026": {
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "wrapped_post_date": "2026-12-01"
+    },
+    "December 2026": {
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "wrapped_post_date": "2027-01-01"
+    },
+    "January 2027": {
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "wrapped_post_date": "2027-02-01"
+    },
+    "February 2027": {
+      "start": "2027-02-01",
+      "end": "2027-02-28",
+      "wrapped_post_date": "2027-03-01"
+    },
+    "March 2027": {
+      "start": "2027-03-01",
+      "end": "2027-03-31",
+      "wrapped_post_date": "2027-04-01"
+    },
+    "April 2027": {
+      "start": "2027-04-01",
+      "end": "2027-04-30",
+      "wrapped_post_date": "2027-05-01"
+    },
+    "May 2027": {
+      "start": "2027-05-01",
+      "end": "2027-05-31",
+      "wrapped_post_date": "2027-06-01"
+    },
+    "June 2027": {
+      "start": "2027-06-01",
+      "end": "2027-06-30",
+      "wrapped_post_date": "2027-07-01"
+    },
+    "July 2027": {
+      "start": "2027-07-01",
+      "end": "2027-07-31",
+      "wrapped_post_date": "2027-08-01"
+    },
+    "August 2027": {
+      "start": "2027-08-01",
+      "end": "2027-08-31",
+      "wrapped_post_date": "2027-09-01"
+    },
+    "September 2027": {
+      "start": "2027-09-01",
+      "end": "2027-09-30",
+      "wrapped_post_date": "2027-10-01"
+    },
+    "October 2027": {
+      "start": "2027-10-01",
+      "end": "2027-10-31",
+      "wrapped_post_date": "2027-11-01"
+    },
+    "November 2027": {
+      "start": "2027-11-01",
+      "end": "2027-11-30",
+      "wrapped_post_date": "2027-12-01"
+    },
+    "December 2027": {
+      "start": "2027-12-01",
+      "end": "2027-12-31",
+      "wrapped_post_date": "2028-01-01"
+    }
   },
   "weeks": [
-    { "week_number": 1, "month": "April 2026", "start": "2026-04-05", "end": "2026-04-11", "skip": false, "skip_reason": "" },
-    { "week_number": 2, "month": "April 2026", "start": "2026-04-12", "end": "2026-04-18", "skip": false, "skip_reason": "" },
-    { "week_number": 3, "month": "April 2026", "start": "2026-04-19", "end": "2026-04-25", "skip": false, "skip_reason": "" },
-    { "week_number": 4, "month": "April 2026", "start": "2026-04-26", "end": "2026-05-02", "skip": false, "skip_reason": "" }
+    {
+      "week_number": 1,
+      "month": "April 2026",
+      "start": "2026-04-05",
+      "end": "2026-04-11",
+      "skip": false,
+      "skip_reason": ""
+    },
+    {
+      "week_number": 2,
+      "month": "April 2026",
+      "start": "2026-04-12",
+      "end": "2026-04-18",
+      "skip": false,
+      "skip_reason": ""
+    },
+    {
+      "week_number": 3,
+      "month": "April 2026",
+      "start": "2026-04-19",
+      "end": "2026-04-25",
+      "skip": false,
+      "skip_reason": ""
+    },
+    {
+      "week_number": 4,
+      "month": "April 2026",
+      "start": "2026-04-26",
+      "end": "2026-05-02",
+      "skip": false,
+      "skip_reason": ""
+    }
   ],
   "roles": {
-    "Leadership": ["Noor Javed", "Mimi Theodore", "Shelby Quigley", "Alex Arevalo"],
-    "Admin": ["Eleana Ferrer", "LeeAnn (HR)", "Jasmine Caceres"],
+    "Leadership": [
+      "Noor Javed",
+      "Mimi Theodore",
+      "Shelby Quigley",
+      "Alex Arevalo"
+    ],
+    "Admin": [
+      "Eleana Ferrer",
+      "LeeAnn (HR)",
+      "Jasmine Caceres"
+    ],
     "BCBA": [
-      "Soraya Dos Santos", "adriana pereira", "Pierre", "A.J. Flynn",
-      "Emily Chesbrough", "Andre Perret Giesecke", "Camila Morales",
-      "Hannah Roth", "Valeria Macuare", "Jocelyn", "Kimberly Lemus",
-      "Nicole Burke", "Zendy Wilson"
+      "Soraya Dos Santos",
+      "adriana pereira",
+      "Pierre",
+      "A.J. Flynn",
+      "Emily Chesbrough",
+      "Andre Perret Giesecke",
+      "Camila Morales",
+      "Hannah Roth",
+      "Valeria Macuare",
+      "Jocelyn",
+      "Kimberly Lemus",
+      "Nicole Burke",
+      "Zendy Wilson"
     ]
   }
 }

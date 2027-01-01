@@ -37,8 +37,14 @@ import time
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from slack_sdk import WebClient
 from slack_sdk.errors import SlackApiError
+
+# All scoring windows and timestamps are Eastern Time — the team's timezone.
+# GitHub runners are UTC: naive datetimes shifted every window 5h (the Dec
+# 2026 wrapped counted a Nov 30 7:13 PM post as December).
+ET = ZoneInfo("America/New_York")
 
 # ── PATHS ───────────────────────────────────────────────────────────
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -357,17 +363,22 @@ def _parse_bonus_amount(text):
 
 
 # ── SLACK API ─────────────────────────────────────────────────────
+# Transient Slack errors worth retrying alongside rate limits — a single 5xx
+# must not cost anyone their points.
+_RETRYABLE_ERRS = ("ratelimited", "internal_error", "service_unavailable", "fatal_error")
+
+
 def _slack_retry(fn, what, max_retries=4):
-    """Run a Slack API call; on 'ratelimited', honor Retry-After (bounded)
-    and retry. Non-rate-limit errors raise immediately; persistent rate
-    limits raise after max_retries so failures are loud, never silent."""
+    """Run a Slack API call; retry rate limits (honoring Retry-After, bounded)
+    and transient server errors. Anything else raises immediately; persistent
+    failures raise after max_retries so they are loud, never silent."""
     delay = 5.0
     for attempt in range(1, max_retries + 1):
         try:
             return fn()
         except SlackApiError as e:
             err = e.response.get("error") if getattr(e, "response", None) else ""
-            if err != "ratelimited" or attempt == max_retries:
+            if err not in _RETRYABLE_ERRS or attempt == max_retries:
                 raise
             retry_after = 0
             try:
@@ -375,7 +386,7 @@ def _slack_retry(fn, what, max_retries=4):
             except (AttributeError, TypeError, ValueError):
                 pass
             wait = min(max(retry_after, delay), 60)
-            print(f"⏳ {what} rate-limited (attempt {attempt}/{max_retries}), sleeping {wait:.0f}s")
+            print(f"⏳ {what} {err} (attempt {attempt}/{max_retries}), retrying in {wait:.0f}s")
             time.sleep(wait)
             delay *= 2
 
@@ -399,12 +410,21 @@ def get_channel_id(client, name):
 
 
 def get_users(client):
+    """Every human in the workspace — deactivated accounts INCLUDED. The
+    month-end re-score must see people who left mid-month: Dec 2026 erased
+    two departed teammates AND every reply credit earned in threads they
+    started (the scorer skips messages whose author isn't in this dict),
+    shorting 5 more people. Returns (users, active_ids); team-size stats
+    use active_ids only."""
     result = _slack_retry(client.users_list, "users.list")
-    users = {}
+    users, active_ids = {}, set()
     for u in result["members"]:
-        if not u["is_bot"] and not u["deleted"] and u["id"] != "USLACKBOT":
-            users[u["id"]] = u.get("real_name") or u.get("name")
-    return users
+        if u["is_bot"] or u["id"] == "USLACKBOT":
+            continue
+        users[u["id"]] = u.get("real_name") or u.get("name")
+        if not u["deleted"]:
+            active_ids.add(u["id"])
+    return users, active_ids
 
 
 def get_all_messages(client, channel_id, oldest, latest):
@@ -426,8 +446,9 @@ def get_all_messages(client, channel_id, oldest, latest):
 
 
 def get_replies(client, channel_id, ts, oldest, latest):
-    """Rate limits RETRY (and raise if persistent) — silently returning []
-    would undercount comment points. Missing threads return []."""
+    """Transient errors and rate limits RETRY (and raise if persistent) —
+    silently returning [] would undercount comment points with no visible
+    error. Only a thread that is genuinely gone returns []."""
     try:
         result = _slack_retry(
             lambda: client.conversations_replies(
@@ -439,9 +460,9 @@ def get_replies(client, channel_id, ts, oldest, latest):
         return result["messages"][1:]
     except SlackApiError as e:
         err = e.response.get("error") if getattr(e, "response", None) else ""
-        if err == "ratelimited":
-            raise
-        return []
+        if err in ("thread_not_found", "message_not_found", "channel_not_found"):
+            return []
+        raise
 
 
 # ── CONFIG LOADER ─────────────────────────────────────────────────
@@ -459,7 +480,7 @@ def main():
     args = parser.parse_args()
 
     config = load_config()
-    today = datetime.now().date()
+    today = datetime.now(ET).date()
 
     # Determine which month to wrap
     if args.month:
@@ -490,14 +511,14 @@ def main():
         sys.exit(1)
 
     month_info = config["months"][month_label]
-    start_date = datetime.strptime(month_info["start"], "%Y-%m-%d")
-    end_date = datetime.strptime(month_info["end"], "%Y-%m-%d")
+    start_date = datetime.strptime(month_info["start"], "%Y-%m-%d").replace(tzinfo=ET)
+    end_date = datetime.strptime(month_info["end"], "%Y-%m-%d").replace(tzinfo=ET)
     end_exclusive = end_date + timedelta(days=1)
 
     # SAFETY: refuse to run if the month isn't complete yet (override with --force)
-    if not args.force and datetime.now().date() <= end_date.date():
+    if not args.force and datetime.now(ET).date() <= end_date.date():
         print(f"❌ REFUSING to run wrapped extraction for '{month_label}'.")
-        print(f"   The month ends {end_date.date()} (today is {datetime.now().date()}).")
+        print(f"   The month ends {end_date.date()} (today is {datetime.now(ET).date()}).")
         print(f"   Wrapped should only run AFTER the month is complete.")
         print(f"   To override (testing only): pass --force")
         sys.exit(2)
@@ -513,8 +534,8 @@ def main():
 
     print("🔍 Fetching channel & users...")
     channel_id = get_channel_id(bot_client, channel_name)
-    users = get_users(user_client)
-    print(f"   Found {len(users)} users")
+    users, active_ids = get_users(user_client)
+    print(f"   Found {len(users)} users ({len(active_ids)} active)")
 
     oldest = start_date.timestamp()
     latest = end_exclusive.timestamp()
@@ -617,7 +638,7 @@ def main():
 
         # ── Inline point calc: detect group activity or regular post ──
         ts = float(msg.get("ts", 0))
-        dt = datetime.fromtimestamp(ts)
+        dt = datetime.fromtimestamp(ts, ET)
         mentions = extract_mentions(text)
         photo = any(f.get("mimetype", "").startswith("image/")
                     for f in msg.get("files", []))
@@ -658,7 +679,7 @@ def main():
 
         # Hour
         ts = float(msg.get("ts", 0))
-        dt = datetime.fromtimestamp(ts)
+        dt = datetime.fromtimestamp(ts, ET)
         post_hours[uid][dt.hour] += 1
 
         # Aggregate trackers for insights
@@ -778,7 +799,7 @@ def main():
                 # ── Inline point calc: 2pts per unique commenter per thread ──
                 if (not is_group_thread) and (ruid != parent_uid) and (ruid not in credited_this_thread):
                     r_ts = float(reply.get("ts", 0))
-                    r_dt = datetime.fromtimestamp(r_ts)
+                    r_dt = datetime.fromtimestamp(r_ts, ET)
                     award_pts(ruid, 2, r_dt)
                     comments_score_inline[ruid] += 1
                     credited_this_thread.add(ruid)
@@ -799,7 +820,7 @@ def main():
                     if f.get("mimetype", "").startswith("image/"):
                         photos_shared[ruid] += 1
 
-                rdt = datetime.fromtimestamp(float(reply.get("ts", 0)))
+                rdt = datetime.fromtimestamp(float(reply.get("ts", 0)), ET)
                 post_hours[ruid][rdt.hour] += 1
 
                 s = sentiment_score(rtext)
@@ -988,7 +1009,9 @@ def main():
     all_active.sort(key=lambda x: -x["pts"])
 
     # ── AGGREGATES ────────────────────────────────────────────────
-    total_users = len(users)
+    # Team size = people currently on the team; scoring above still includes
+    # anyone who left mid-month (they stay on the board they earned).
+    total_users = len(active_ids)
     active = len(all_active)
     participation_rate = round((active / total_users * 100), 1) if total_users else 0
     total_pts = sum(p["pts"] for p in all_active)
@@ -1205,7 +1228,7 @@ def main():
                 max_count = count
                 max_start = timestamps[i]
         if max_count >= 3:
-            power_dt = datetime.fromtimestamp(max_start)
+            power_dt = datetime.fromtimestamp(max_start, ET)
             power_hour_str = power_dt.strftime("%B %-d at %-I:%M %p")
             power_hour_count = max_count
 
@@ -2040,7 +2063,7 @@ def main():
         },
         "aura": aura_label,
         "color_palette": palette_top5,
-        "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "updated_at": datetime.now(ET).strftime("%Y-%m-%d %H:%M"),
     }
 
     # Print summary
