@@ -2,39 +2,39 @@
   "month": "December 2026",
   "date_range": "Dec 1 – Dec 31",
   "total": 71,
-  "active": 26,
-  "participation_rate": 36.6,
-  "total_pts": 672,
+  "active": 29,
+  "participation_rate": 40.8,
+  "total_pts": 694,
   "total_payout": 245,
-  "total_posts": 108,
-  "total_comments": 345,
-  "bcba_avg": 19.0,
-  "rbt_avg": 27.95,
+  "total_posts": 110,
+  "total_comments": 363,
+  "bcba_avg": 18.75,
+  "rbt_avg": 26.29,
   "lead_avg": 29.0,
   "wk_totals": [
-    163,
-    130,
-    252,
-    127
+    191,
+    122,
+    255,
+    126
   ],
   "dim_counts": {
     "Physical": 9,
     "Environmental": 8,
     "Emotional": 6,
-    "Occupational": 9,
+    "Occupational": 10,
     "Intellectual": 10,
     "Social": 15,
-    "Financial": 5,
+    "Financial": 4,
     "Spiritual": 1
   },
-  "avg_sentiment": 0.34,
-  "positive_pct": 95.7,
+  "avg_sentiment": 0.39,
+  "positive_pct": 95.8,
   "stress_flags": 1,
   "styles": {
-    "Pure Engager": 8,
+    "Pure Engager": 11,
     "Engager": 5,
-    "Balanced": 6,
-    "Broadcaster": 5,
+    "Balanced": 7,
+    "Broadcaster": 4,
     "Heavy Broadcaster": 2
   },
   "word_counts": [
@@ -44,7 +44,7 @@
     ],
     [
       "good",
-      18
+      21
     ],
     [
       "cute",
@@ -52,27 +52,27 @@
     ],
     [
       "looks",
-      13
+      15
     ],
     [
       "christmas",
-      13
+      14
     ],
     [
       "out",
-      13
-    ],
-    [
-      "never",
-      11
-    ],
-    [
-      "what",
-      10
+      14
     ],
     [
       "need",
-      10
+      12
+    ],
+    [
+      "never",
+      12
+    ],
+    [
+      "what",
+      11
     ],
     [
       "mom",
@@ -103,6 +103,10 @@
       8
     ],
     [
+      "lights",
+      8
+    ],
+    [
       "try",
       8
     ],
@@ -111,11 +115,19 @@
       8
     ],
     [
+      "always",
+      8
+    ],
+    [
       "fun",
       8
     ],
     [
-      "made",
+      "pretty",
+      8
+    ],
+    [
+      "now",
       8
     ],
     [
@@ -127,7 +139,11 @@
       7
     ],
     [
-      "always",
+      "don",
+      7
+    ],
+    [
+      "made",
       7
     ],
     [
@@ -135,28 +151,12 @@
       7
     ],
     [
-      "pretty",
-      7
-    ],
-    [
       "apple",
-      7
-    ],
-    [
-      "now",
       7
     ],
     [
       "after",
       7
-    ],
-    [
-      "super",
-      6
-    ],
-    [
-      "lights",
-      6
     ],
     [
       "wait",
@@ -168,10 +168,6 @@
     ],
     [
       "went",
-      6
-    ],
-    [
-      "don",
       6
     ],
     [
@@ -195,6 +191,14 @@
       6
     ],
     [
+      "during",
+      6
+    ],
+    [
+      "super",
+      5
+    ],
+    [
       "real",
       5
     ],
@@ -208,6 +212,14 @@
     ],
     [
       "family",
+      5
+    ],
+    [
+      "hahaha",
+      5
+    ],
+    [
+      "first",
       5
     ],
     [
@@ -225,40 +237,28 @@
     [
       "stop",
       5
-    ],
-    [
-      "many",
-      5
-    ],
-    [
-      "agree",
-      5
-    ],
-    [
-      "off",
-      5
     ]
   ],
   "distinctive_words": [
     [
       "christmas",
-      13
+      14
     ],
     [
       "out",
-      13
-    ],
-    [
-      "never",
-      11
-    ],
-    [
-      "what",
-      10
+      14
     ],
     [
       "need",
-      10
+      12
+    ],
+    [
+      "never",
+      12
+    ],
+    [
+      "what",
+      11
     ],
     [
       "mom",
@@ -281,30 +281,30 @@
       9
     ],
     [
+      "lights",
+      8
+    ],
+    [
       "try",
       8
     ],
     [
-      "made",
-      8
-    ],
-    [
-      "birthday",
+      "always",
       8
     ]
   ],
   "signature_word": {
     "word": "christmas",
-    "count": 13
+    "count": 14
   },
   "top_emojis_month": [
     [
       "❤️",
-      108
+      106
     ],
     [
       "😂",
-      18
+      24
     ],
     [
       "🫶",
@@ -319,7 +319,7 @@
       10
     ],
     [
-      "💪",
+      "👀",
       5
     ]
   ],
@@ -327,7 +327,7 @@
     {
       "name": "Jerusha Daniel",
       "role": "RBT",
-      "pts": 108,
+      "pts": 114,
       "bonus": "$50",
       "bonus_pts": 0,
       "streak": 4,
@@ -336,10 +336,10 @@
       "wellness": 6,
       "stress": 0,
       "encourage": 5,
-      "conn": 199,
+      "conn": 213,
       "style": "Pure Engager",
       "trend": "Down",
-      "wk1": 32,
+      "wk1": 38,
       "wk2": 28,
       "wk3": 26,
       "wk4": 22,
@@ -378,15 +378,15 @@
         "😭"
       ],
       "photos_shared": 8,
-      "active_hour": 0,
-      "active_label": "After Hours 🌙",
+      "active_hour": 19,
+      "active_label": "Evening Energy 🌆",
       "bestie": "Jamie",
       "most_hyped": 6
     },
     {
       "name": "Jamie Chavez",
       "role": "RBT",
-      "pts": 106,
+      "pts": 112,
       "bonus": "$50",
       "bonus_pts": 0,
       "streak": 3,
@@ -395,18 +395,22 @@
       "wellness": 3,
       "stress": 0,
       "encourage": 2,
-      "conn": 190,
+      "conn": 204,
       "style": "Pure Engager",
       "trend": "Down",
-      "wk1": 34,
-      "wk2": 39,
+      "wk1": 38,
+      "wk2": 41,
       "wk3": 33,
       "wk4": 0,
-      "sentiment": 0.29,
+      "sentiment": 0.27,
       "top_words": [
         [
           "love",
           6
+        ],
+        [
+          "never",
+          5
         ],
         [
           "sooo",
@@ -414,10 +418,6 @@
         ],
         [
           "cute",
-          4
-        ],
-        [
-          "never",
           4
         ],
         [
@@ -436,15 +436,15 @@
         "❤️"
       ],
       "photos_shared": 5,
-      "active_hour": 13,
-      "active_label": "Lunch Poster 🍽️",
+      "active_hour": 8,
+      "active_label": "Early Bird 🐦",
       "bestie": "Jerusha",
       "most_hyped": 6
     },
     {
       "name": "Aafia Syed",
       "role": "RBT",
-      "pts": 89,
+      "pts": 91,
       "bonus": "$50",
       "bonus_pts": 0,
       "streak": 4,
@@ -452,11 +452,11 @@
       "dim": "Physical",
       "wellness": 10,
       "stress": 0,
-      "encourage": 2,
-      "conn": 163,
+      "encourage": 3,
+      "conn": 170,
       "style": "Engager",
       "trend": "Down",
-      "wk1": 24,
+      "wk1": 26,
       "wk2": 6,
       "wk3": 39,
       "wk4": 20,
@@ -493,8 +493,8 @@
         "😂"
       ],
       "photos_shared": 14,
-      "active_hour": 22,
-      "active_label": "Night Owl 🦉",
+      "active_hour": 17,
+      "active_label": "Evening Energy 🌆",
       "bestie": "Jerusha",
       "most_hyped": 2
     },
@@ -510,11 +510,11 @@
       "wellness": 7,
       "stress": 0,
       "encourage": 9,
-      "conn": 132,
+      "conn": 133,
       "style": "Engager",
       "trend": "Up",
-      "wk1": 10,
-      "wk2": 15,
+      "wk1": 15,
+      "wk2": 10,
       "wk3": 24,
       "wk4": 21,
       "sentiment": 0.25,
@@ -551,8 +551,8 @@
         "‼️"
       ],
       "photos_shared": 16,
-      "active_hour": 17,
-      "active_label": "Evening Energy 🌆",
+      "active_hour": 12,
+      "active_label": "Lunch Poster 🍽️",
       "bestie": "Aafia",
       "most_hyped": 4
     },
@@ -567,7 +567,7 @@
       "dim": "Social",
       "wellness": 0,
       "stress": 0,
-      "encourage": 102,
+      "encourage": 104,
       "conn": 94,
       "style": "Pure Engager",
       "trend": "Up",
@@ -606,19 +606,19 @@
       ],
       "reactions_given": [
         "❤️",
-        "🫶",
-        "😂"
+        "😂",
+        "🫶"
       ],
       "photos_shared": 9,
-      "active_hour": 22,
-      "active_label": "Night Owl 🦉",
+      "active_hour": 17,
+      "active_label": "Evening Energy 🌆",
       "bestie": "Aafia",
       "most_hyped": 3
     },
     {
       "name": "Yolanda Rodriguez",
       "role": "RBT",
-      "pts": 42,
+      "pts": 40,
       "bonus": "$15",
       "bonus_pts": 0,
       "streak": 4,
@@ -626,15 +626,15 @@
       "dim": "Intellectual",
       "wellness": 6,
       "stress": 0,
-      "encourage": 31,
-      "conn": 91,
+      "encourage": 30,
+      "conn": 89,
       "style": "Balanced",
       "trend": "Up",
-      "wk1": 3,
+      "wk1": 1,
       "wk2": 2,
       "wk3": 30,
       "wk4": 7,
-      "sentiment": 0.42,
+      "sentiment": 0.43,
       "top_words": [
         [
           "love",
@@ -669,7 +669,7 @@
         "🔥"
       ],
       "photos_shared": 12,
-      "active_hour": 4,
+      "active_hour": 23,
       "active_label": "After Hours 🌙",
       "bestie": "Jerusha",
       "most_hyped": 3
@@ -677,7 +677,7 @@
     {
       "name": "Alex Arevalo",
       "role": "Leadership",
-      "pts": 36,
+      "pts": 38,
       "bonus": "$15",
       "bonus_pts": 0,
       "streak": 4,
@@ -685,34 +685,34 @@
       "dim": "Social",
       "wellness": 2,
       "stress": 0,
-      "encourage": 18,
-      "conn": 66,
+      "encourage": 20,
+      "conn": 71,
       "style": "Pure Engager",
       "trend": "Up",
-      "wk1": 3,
+      "wk1": 5,
       "wk2": 4,
       "wk3": 13,
       "wk4": 16,
-      "sentiment": 0.19,
+      "sentiment": 0.17,
       "top_words": [
         [
           "love",
           4
         ],
         [
+          "what",
+          2
+        ],
+        [
           "hahahaha",
           2
         ],
         [
+          "need",
+          2
+        ],
+        [
           "happy",
-          2
-        ],
-        [
-          "bday",
-          2
-        ],
-        [
-          "abrazos",
           2
         ]
       ],
@@ -725,11 +725,11 @@
       "reactions_given": [
         "🫶",
         "👀",
-        "✨"
+        "😂"
       ],
       "photos_shared": 4,
-      "active_hour": 23,
-      "active_label": "After Hours 🌙",
+      "active_hour": 19,
+      "active_label": "Evening Energy 🌆",
       "bestie": "Jerusha",
       "most_hyped": 4
     },
@@ -747,11 +747,11 @@
       "encourage": 7,
       "conn": 62,
       "style": "Broadcaster",
-      "trend": "Up",
-      "wk1": 6,
-      "wk2": 7,
-      "wk3": 13,
-      "wk4": 8,
+      "trend": "Down",
+      "wk1": 8,
+      "wk2": 5,
+      "wk3": 14,
+      "wk4": 7,
       "sentiment": 0.12,
       "top_words": [
         [
@@ -787,15 +787,15 @@
         "😋"
       ],
       "photos_shared": 31,
-      "active_hour": 2,
-      "active_label": "After Hours 🌙",
+      "active_hour": 21,
+      "active_label": "Night Owl 🦉",
       "bestie": "Jamie",
       "most_hyped": 5
     },
     {
       "name": "Mimi Theodore",
       "role": "Leadership",
-      "pts": 22,
+      "pts": 20,
       "bonus": "$0",
       "bonus_pts": 0,
       "streak": 3,
@@ -804,14 +804,14 @@
       "wellness": 0,
       "stress": 0,
       "encourage": 6,
-      "conn": 37,
+      "conn": 35,
       "style": "Balanced",
       "trend": "Down",
-      "wk1": 7,
+      "wk1": 5,
       "wk2": 6,
       "wk3": 9,
       "wk4": 0,
-      "sentiment": 0.4,
+      "sentiment": 0.44,
       "top_words": [
         [
           "looks",
@@ -843,9 +843,9 @@
         "🫶"
       ],
       "photos_shared": 3,
-      "active_hour": 13,
-      "active_label": "Lunch Poster 🍽️",
-      "bestie": "Jerusha",
+      "active_hour": 8,
+      "active_label": "Early Bird 🐦",
+      "bestie": "Jamie",
       "most_hyped": 7
     },
     {
@@ -859,7 +859,7 @@
       "dim": "Intellectual",
       "wellness": 3,
       "stress": 0,
-      "encourage": 9,
+      "encourage": 12,
       "conn": 34,
       "style": "Balanced",
       "trend": "Up",
@@ -898,65 +898,14 @@
       ],
       "reactions_given": [
         "❤️",
-        "✨",
+        "😂",
         "✨"
       ],
       "photos_shared": 7,
-      "active_hour": 22,
-      "active_label": "Night Owl 🦉",
-      "bestie": "Pierre",
-      "most_hyped": 5
-    },
-    {
-      "name": "Melitza",
-      "role": "RBT",
-      "pts": 14,
-      "bonus": "$0",
-      "bonus_pts": 0,
-      "streak": 3,
-      "ci": 100,
-      "dim": "Social",
-      "wellness": 0,
-      "stress": 0,
-      "encourage": 0,
-      "conn": 30,
-      "style": "Pure Engager",
-      "trend": "Steady",
-      "wk1": 2,
-      "wk2": 10,
-      "wk3": 0,
-      "wk4": 2,
-      "sentiment": 0.57,
-      "top_words": [
-        [
-          "cute",
-          2
-        ],
-        [
-          "yumm",
-          2
-        ],
-        [
-          "stop",
-          1
-        ],
-        [
-          "ooouu",
-          1
-        ],
-        [
-          "wait",
-          1
-        ]
-      ],
-      "top_emojis": [],
-      "top_reactions": [],
-      "reactions_given": [],
-      "photos_shared": 0,
       "active_hour": 17,
       "active_label": "Evening Energy 🌆",
-      "bestie": "Jerusha",
-      "most_hyped": 0
+      "bestie": "Pierre",
+      "most_hyped": 5
     },
     {
       "name": "Camila Reyes",
@@ -1006,8 +955,8 @@
       ],
       "reactions_given": [],
       "photos_shared": 1,
-      "active_hour": 17,
-      "active_label": "Evening Energy 🌆",
+      "active_hour": 12,
+      "active_label": "Lunch Poster 🍽️",
       "bestie": "Pierre",
       "most_hyped": 0
     },
@@ -1017,20 +966,20 @@
       "pts": 13,
       "bonus": "$0",
       "bonus_pts": 0,
-      "streak": 3,
+      "streak": 2,
       "ci": 100,
       "dim": "Intellectual",
       "wellness": 3,
       "stress": 0,
-      "encourage": 0,
-      "conn": 39,
+      "encourage": 1,
+      "conn": 40,
       "style": "Balanced",
       "trend": "Down",
-      "wk1": 11,
-      "wk2": 1,
+      "wk1": 12,
+      "wk2": 0,
       "wk3": 1,
       "wk4": 0,
-      "sentiment": 0.11,
+      "sentiment": 0.2,
       "top_words": [
         [
           "last",
@@ -1059,12 +1008,65 @@
         "😂",
         "✨"
       ],
-      "reactions_given": [],
+      "reactions_given": [
+        "❤️"
+      ],
       "photos_shared": 4,
-      "active_hour": 0,
-      "active_label": "After Hours 🌙",
+      "active_hour": 19,
+      "active_label": "Evening Energy 🌆",
       "bestie": "Jamie",
       "most_hyped": 7
+    },
+    {
+      "name": "Melitza",
+      "role": "RBT",
+      "pts": 12,
+      "bonus": "$0",
+      "bonus_pts": 0,
+      "streak": 2,
+      "ci": 100,
+      "dim": "Social",
+      "wellness": 0,
+      "stress": 0,
+      "encourage": 0,
+      "conn": 28,
+      "style": "Pure Engager",
+      "trend": "Up",
+      "wk1": 0,
+      "wk2": 10,
+      "wk3": 0,
+      "wk4": 2,
+      "sentiment": 0.67,
+      "top_words": [
+        [
+          "cute",
+          2
+        ],
+        [
+          "stop",
+          1
+        ],
+        [
+          "ooouu",
+          1
+        ],
+        [
+          "yumm",
+          1
+        ],
+        [
+          "wait",
+          1
+        ]
+      ],
+      "top_emojis": [],
+      "top_reactions": [],
+      "reactions_given": [],
+      "photos_shared": 0,
+      "active_hour": 12,
+      "active_label": "Lunch Poster 🍽️",
+      "bestie": "Jamie",
+      "most_hyped": 0
     },
     {
       "name": "Jennifer Leiva",
@@ -1072,17 +1074,17 @@
       "pts": 9,
       "bonus": "$0",
       "bonus_pts": 0,
-      "streak": 3,
+      "streak": 2,
       "ci": 100,
       "dim": "Social",
       "wellness": 0,
       "stress": 0,
-      "encourage": 1,
-      "conn": 23,
+      "encourage": 3,
+      "conn": 24,
       "style": "Engager",
       "trend": "Down",
-      "wk1": 2,
-      "wk2": 3,
+      "wk1": 5,
+      "wk2": 0,
       "wk3": 4,
       "wk4": 0,
       "sentiment": 0.2,
@@ -1114,13 +1116,72 @@
         "❤️"
       ],
       "reactions_given": [
-        "😂"
+        "😂",
+        "❤️"
       ],
       "photos_shared": 1,
-      "active_hour": 22,
-      "active_label": "Night Owl 🦉",
+      "active_hour": 17,
+      "active_label": "Evening Energy 🌆",
       "bestie": "Jamie",
       "most_hyped": 3
+    },
+    {
+      "name": "Jessica Blanco",
+      "role": "RBT",
+      "pts": 9,
+      "bonus": "$0",
+      "bonus_pts": 0,
+      "streak": 2,
+      "ci": 100,
+      "dim": "Occupational",
+      "wellness": 1,
+      "stress": 0,
+      "encourage": 2,
+      "conn": 27,
+      "style": "Balanced",
+      "trend": "Down",
+      "wk1": 8,
+      "wk2": 1,
+      "wk3": 0,
+      "wk4": 0,
+      "sentiment": 0.0,
+      "top_words": [
+        [
+          "cat",
+          2
+        ],
+        [
+          "oats",
+          2
+        ],
+        [
+          "cup",
+          2
+        ],
+        [
+          "chia",
+          2
+        ],
+        [
+          "seeds",
+          2
+        ]
+      ],
+      "top_emojis": [],
+      "top_reactions": [
+        "😂",
+        "👀",
+        "❤️"
+      ],
+      "reactions_given": [
+        "👍",
+        "❤️"
+      ],
+      "photos_shared": 3,
+      "active_hour": 20,
+      "active_label": "Night Owl 🦉",
+      "bestie": "Jamie",
+      "most_hyped": 4
     },
     {
       "name": "Cristabell A Harrison",
@@ -1134,7 +1195,7 @@
       "wellness": 3,
       "stress": 0,
       "encourage": 11,
-      "conn": 9,
+      "conn": 10,
       "style": "Broadcaster",
       "trend": "Down",
       "wk1": 6,
@@ -1174,8 +1235,8 @@
         "✨"
       ],
       "photos_shared": 2,
-      "active_hour": 14,
-      "active_label": "Afternoon Vibes 🌤️",
+      "active_hour": 9,
+      "active_label": "Morning Person ☀️",
       "bestie": "Aafia",
       "most_hyped": 2
     },
@@ -1190,8 +1251,8 @@
       "dim": "Environmental",
       "wellness": 1,
       "stress": 0,
-      "encourage": 5,
-      "conn": 26,
+      "encourage": 4,
+      "conn": 27,
       "style": "Balanced",
       "trend": "Down",
       "wk1": 2,
@@ -1231,8 +1292,8 @@
         "❤️"
       ],
       "photos_shared": 3,
-      "active_hour": 22,
-      "active_label": "Night Owl 🦉",
+      "active_hour": 17,
+      "active_label": "Evening Energy 🌆",
       "bestie": "Jerusha",
       "most_hyped": 3
     },
@@ -1289,8 +1350,8 @@
         "😂"
       ],
       "photos_shared": 6,
-      "active_hour": 2,
-      "active_label": "After Hours 🌙",
+      "active_hour": 21,
+      "active_label": "Night Owl 🦉",
       "bestie": "Jerusha",
       "most_hyped": 4
     },
@@ -1342,8 +1403,8 @@
       ],
       "reactions_given": [],
       "photos_shared": 0,
-      "active_hour": 21,
-      "active_label": "Night Owl 🦉",
+      "active_hour": 16,
+      "active_label": "Afternoon Vibes 🌤️",
       "bestie": "Jamie",
       "most_hyped": 0
     },
@@ -1396,66 +1457,48 @@
       ],
       "reactions_given": [],
       "photos_shared": 1,
-      "active_hour": 23,
-      "active_label": "After Hours 🌙",
+      "active_hour": 18,
+      "active_label": "Evening Energy 🌆",
       "bestie": "Jamie",
       "most_hyped": 1
     },
     {
       "name": "Nicole Burke",
       "role": "BCBA",
-      "pts": 3,
+      "pts": 2,
       "bonus": "$0",
       "bonus_pts": 0,
-      "streak": 2,
+      "streak": 1,
       "ci": 100,
-      "dim": "Financial",
-      "wellness": 1,
+      "dim": "Social",
+      "wellness": 0,
       "stress": 0,
       "encourage": 3,
-      "conn": 6,
-      "style": "Broadcaster",
+      "conn": 2,
+      "style": "Pure Engager",
       "trend": "Up",
-      "wk1": 1,
+      "wk1": 0,
       "wk2": 0,
       "wk3": 0,
       "wk4": 2,
-      "sentiment": 0.67,
+      "sentiment": 1.0,
       "top_words": [
-        [
-          "tjs",
-          5
-        ],
-        [
-          "delicious",
-          2
-        ],
-        [
-          "pho",
-          2
-        ],
-        [
-          "ramen",
-          2
-        ],
         [
           "good",
           1
         ]
       ],
       "top_emojis": [],
-      "top_reactions": [
-        "❤️"
-      ],
+      "top_reactions": [],
       "reactions_given": [
         "❤️",
         "😂"
       ],
-      "photos_shared": 1,
-      "active_hour": 0,
-      "active_label": "After Hours 🌙",
-      "bestie": "Alex",
-      "most_hyped": 7
+      "photos_shared": 0,
+      "active_hour": 19,
+      "active_label": "Evening Energy 🌆",
+      "bestie": "Razelle",
+      "most_hyped": 0
     },
     {
       "name": "A.J. Flynn",
@@ -1508,10 +1551,53 @@
         "❤️"
       ],
       "photos_shared": 2,
-      "active_hour": 21,
-      "active_label": "Night Owl 🦉",
+      "active_hour": 16,
+      "active_label": "Afternoon Vibes 🌤️",
       "bestie": "Jamie",
       "most_hyped": 5
+    },
+    {
+      "name": "Pamela martinez gonzalez",
+      "role": "RBT",
+      "pts": 2,
+      "bonus": "$0",
+      "bonus_pts": 0,
+      "streak": 1,
+      "ci": 100,
+      "dim": "Social",
+      "wellness": 0,
+      "stress": 0,
+      "encourage": 2,
+      "conn": 4,
+      "style": "Pure Engager",
+      "trend": "Down",
+      "wk1": 2,
+      "wk2": 0,
+      "wk3": 0,
+      "wk4": 0,
+      "sentiment": 0.0,
+      "top_words": [
+        [
+          "post",
+          1
+        ],
+        [
+          "recipe",
+          1
+        ]
+      ],
+      "top_emojis": [],
+      "top_reactions": [
+        "👍"
+      ],
+      "reactions_given": [
+        "❤️"
+      ],
+      "photos_shared": 0,
+      "active_hour": 16,
+      "active_label": "Afternoon Vibes 🌤️",
+      "bestie": "Jamie",
+      "most_hyped": 0
     },
     {
       "name": "Carla Helena",
@@ -1524,7 +1610,7 @@
       "dim": "Social",
       "wellness": 0,
       "stress": 0,
-      "encourage": 1,
+      "encourage": 0,
       "conn": 5,
       "style": "Pure Engager",
       "trend": "Down",
@@ -1549,13 +1635,65 @@
       ],
       "top_emojis": [],
       "top_reactions": [],
+      "reactions_given": [],
+      "photos_shared": 0,
+      "active_hour": 16,
+      "active_label": "Afternoon Vibes 🌤️",
+      "bestie": "Jamie",
+      "most_hyped": 0
+    },
+    {
+      "name": "Jasmine Caceres",
+      "role": "Admin",
+      "pts": 2,
+      "bonus": "$0",
+      "bonus_pts": 0,
+      "streak": 1,
+      "ci": 100,
+      "dim": "Social",
+      "wellness": 0,
+      "stress": 0,
+      "encourage": 3,
+      "conn": 6,
+      "style": "Pure Engager",
+      "trend": "Steady",
+      "wk1": 0,
+      "wk2": 0,
+      "wk3": 2,
+      "wk4": 0,
+      "sentiment": 1.0,
+      "top_words": [
+        [
+          "good",
+          1
+        ],
+        [
+          "watch",
+          1
+        ],
+        [
+          "again",
+          1
+        ],
+        [
+          "read",
+          1
+        ],
+        [
+          "book",
+          1
+        ]
+      ],
+      "top_emojis": [],
+      "top_reactions": [],
       "reactions_given": [
-        "❤️"
+        "❤️",
+        "😂"
       ],
       "photos_shared": 0,
-      "active_hour": 21,
-      "active_label": "Night Owl 🦉",
-      "bestie": "Yolanda",
+      "active_hour": 15,
+      "active_label": "Afternoon Vibes 🌤️",
+      "bestie": "Jennifer",
       "most_hyped": 0
     },
     {
@@ -1598,8 +1736,8 @@
       ],
       "reactions_given": [],
       "photos_shared": 1,
-      "active_hour": 22,
-      "active_label": "Night Owl 🦉",
+      "active_hour": 17,
+      "active_label": "Evening Energy 🌆",
       "bestie": "Jerusha",
       "most_hyped": 5
     },
@@ -1614,7 +1752,7 @@
       "dim": "Social",
       "wellness": 1,
       "stress": 0,
-      "encourage": 10,
+      "encourage": 9,
       "conn": 6,
       "style": "Engager",
       "trend": "Steady",
@@ -1655,8 +1793,8 @@
         "🔥"
       ],
       "photos_shared": 1,
-      "active_hour": 22,
-      "active_label": "Night Owl 🦉",
+      "active_hour": 17,
+      "active_label": "Evening Energy 🌆",
       "bestie": "Jeffrey",
       "most_hyped": 2
     },
@@ -1696,8 +1834,8 @@
       ],
       "reactions_given": [],
       "photos_shared": 1,
-      "active_hour": 22,
-      "active_label": "Night Owl 🦉",
+      "active_hour": 17,
+      "active_label": "Evening Energy 🌆",
       "bestie": "Jerusha",
       "most_hyped": 2
     },
@@ -1749,9 +1887,9 @@
       ],
       "reactions_given": [],
       "photos_shared": 1,
-      "active_hour": 23,
-      "active_label": "After Hours 🌙",
-      "bestie": "Razelle",
+      "active_hour": 18,
+      "active_label": "Evening Energy 🌆",
+      "bestie": "Aafia",
       "most_hyped": 1
     }
   ],
@@ -1762,17 +1900,17 @@
     },
     "most_improved": {
       "name": "Alex Arevalo",
-      "delta": 13,
-      "wk1": 3,
+      "delta": 11,
+      "wk1": 5,
       "wk4": 16
     },
     "most_loved": {
       "name": "Jerusha Daniel",
-      "value": 199
+      "value": 213
     },
     "hype_machine": {
       "name": "Pierre",
-      "value": 102
+      "value": 104
     },
     "most_motivating": {
       "name": "Jeffrey Nsubuga",
@@ -1780,7 +1918,7 @@
     },
     "silent_mvp": {
       "name": "Razelle Abogadie",
-      "value": 132
+      "value": 133
     },
     "photo_energy": {
       "name": "Jeffrey Nsubuga",
@@ -1788,7 +1926,7 @@
     },
     "most_supportive": {
       "name": "Jerusha Daniel",
-      "value": 199
+      "value": 213
     },
     "best_duo": {
       "name1": "Jerusha Daniel",
@@ -1799,7 +1937,7 @@
     {
       "emoji": "💥",
       "color": "green",
-      "text": "<b>December 13 at 12:11 AM</b> — one post got <b>7 reactions</b>. The garden's loudest moment."
+      "text": "<b>December 12 at 7:11 PM</b> — one post got <b>7 reactions</b>. The garden's loudest moment."
     },
     {
       "emoji": "🌌",
@@ -1830,34 +1968,34 @@
     "highlight_body": "Bad weeks happen. Quiet stretches happen. The garden is here for the days you come back, not just the days you're on."
   },
   "communication": {
-    "avg_post_length_words": 7.4,
+    "avg_post_length_words": 7.5,
     "avg_post_length_chars": 40,
-    "reading_time_min": 13,
-    "typing_time_min": 84,
-    "avg_thread_depth": 3.6,
+    "reading_time_min": 14,
+    "typing_time_min": 88,
+    "avg_thread_depth": 3.7,
     "reaction_reach_pct": 92,
-    "avg_first_reply_min": 694,
+    "avg_first_reply_min": 681,
     "question_marks_total": 3,
     "caps_messages": 0,
     "emoji_only_posts": 0,
-    "total_messages": 453,
-    "total_words_chan": 3361,
-    "total_chars": 18222
+    "total_messages": 473,
+    "total_words_chan": 3538,
+    "total_chars": 19046
   },
   "patterns": {
     "power_hour": {
-      "datetime": "December 2 at 9:16 PM",
+      "datetime": "December 2 at 4:16 PM",
       "count": 4
     },
     "mood_arc": [
-      0.21,
-      0.14,
+      0.18,
+      0.15,
       0.13,
-      0.19
+      0.2
     ],
     "weather_posts": 6,
     "food_posts": 6,
-    "pet_posts": 2,
+    "pet_posts": 3,
     "bilingual_posts": 0,
     "food_specifics": [
       [
@@ -1866,24 +2004,24 @@
       ],
       [
         "soup",
-        2
+        1
       ],
       [
         "pasta",
         1
       ]
     ],
-    "cross_role_count": 236,
-    "weekend_pct": 16,
-    "late_night_count": 14,
-    "early_bird_count": 12,
+    "cross_role_count": 242,
+    "weekend_pct": 18,
+    "late_night_count": 2,
+    "early_bird_count": 2,
     "top_opener": [
-      "Jeffrey Nsubuga",
-      12
+      "Aafia Syed",
+      5
     ],
     "top_closer": [
       "Jeffrey Nsubuga",
-      5
+      12
     ]
   },
   "aura": "Warm + Connected",
@@ -1894,5 +2032,5 @@
     "🫶",
     "🔥"
   ],
-  "updated_at": "2027-01-01 22:12"
+  "updated_at": "2027-01-01 18:10"
 }

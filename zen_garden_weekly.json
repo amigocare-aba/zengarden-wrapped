@@ -1,7 +1,7 @@
 {
-  "month": null,
+  "month": "January 2027",
   "current_week": null,
-  "date_range": "",
+  "date_range": "Jan 1 – Jan 1",
   "updated_at": "2027-01-01",
   "weeks": [],
   "cumulative": []

@@ -1,27 +1,30 @@
 name,role,monthly_pts,bonus_tier,bonus_pts,wk1,wk2,wk3,wk4,streak,trend,style,biggest_dimension,wellness_posts,encourage_given,connections,photos_shared,most_hyped_post,active_hour,active_label,bestie,sentiment
-Jerusha Daniel,RBT,108,$50,0,32,28,26,22,4,Down,Pure Engager,Environmental,6,5,199,8,6,0,After Hours 🌙,Jamie,0.22
-Jamie Chavez,RBT,106,$50,0,34,39,33,0,3,Down,Pure Engager,Occupational,3,2,190,5,6,13,Lunch Poster 🍽️,Jerusha,0.29
-Aafia Syed,RBT,89,$50,0,24,6,39,20,4,Down,Engager,Physical,10,2,163,14,2,22,Night Owl 🦉,Jerusha,0.23
-Razelle Abogadie,RBT,70,$25,0,10,15,24,21,4,Up,Engager,Social,7,9,132,16,4,17,Evening Energy 🌆,Aafia,0.25
-Pierre,BCBA,52,$25,0,2,0,41,9,3,Up,Pure Engager,Social,0,102,94,9,3,22,Night Owl 🦉,Aafia,0.25
-Yolanda Rodriguez,RBT,42,$15,0,3,2,30,7,4,Up,Balanced,Intellectual,6,31,91,12,3,4,After Hours 🌙,Jerusha,0.42
-Alex Arevalo,Leadership,36,$15,0,3,4,13,16,4,Up,Pure Engager,Social,2,18,66,4,4,23,After Hours 🌙,Jerusha,0.19
-Jeffrey Nsubuga,RBT,34,$15,0,6,7,13,8,4,Up,Broadcaster,Social,14,7,62,31,5,2,After Hours 🌙,Jamie,0.12
-Mimi Theodore,Leadership,22,$0,0,7,6,9,0,3,Down,Balanced,Social,0,6,37,3,7,13,Lunch Poster 🍽️,Jerusha,0.4
-Kimberly Lemus,BCBA,19,$0,0,5,1,4,9,4,Up,Balanced,Intellectual,3,9,34,7,5,22,Night Owl 🦉,Pierre,0.27
-Melitza,RBT,14,$0,0,2,10,0,2,3,Steady,Pure Engager,Social,0,0,30,0,0,17,Evening Energy 🌆,Jerusha,0.57
-Camila Reyes,RBT,14,$0,0,7,0,2,5,3,Down,Pure Engager,Social,0,0,18,1,0,17,Evening Energy 🌆,Pierre,-0.25
-Marisol Cabrera,RBT,13,$0,0,11,1,1,0,3,Down,Balanced,Intellectual,3,0,39,4,7,0,After Hours 🌙,Jamie,0.11
-Jennifer Leiva,RBT,9,$0,0,2,3,4,0,3,Down,Engager,Social,0,1,23,1,3,22,Night Owl 🦉,Jamie,0.2
-Cristabell A Harrison,RBT,8,$0,0,6,0,2,0,2,Down,Broadcaster,Intellectual,3,11,9,2,2,14,Afternoon Vibes 🌤️,Aafia,0.86
-LeeAnn (HR),Admin,7,$0,0,2,2,2,1,4,Down,Balanced,Environmental,1,5,26,3,3,22,Night Owl 🦉,Jerusha,0.4
-Maria Fernanda,RBT,7,$0,0,0,4,0,3,2,Up,Broadcaster,Social,0,7,16,6,4,2,After Hours 🌙,Jerusha,0.12
-Laura Outland,RBT,6,$0,0,0,0,6,0,1,Steady,Pure Engager,Social,0,0,12,0,0,21,Night Owl 🦉,Jamie,0.33
-Lizzie Maldonado,RBT,5,$0,0,1,2,2,0,3,Down,Engager,Social,0,0,10,1,1,23,After Hours 🌙,Jamie,0.4
-Nicole Burke,BCBA,3,$0,0,1,0,0,2,2,Up,Broadcaster,Financial,1,3,6,1,7,0,After Hours 🌙,Alex,0.67
-A.J. Flynn,BCBA,2,$0,0,2,0,0,0,1,Down,Broadcaster,Social,1,1,4,2,5,21,Night Owl 🦉,Jamie,0.33
-Carla Helena,RBT,2,$0,0,2,0,0,0,1,Down,Pure Engager,Social,0,1,5,0,0,21,Night Owl 🦉,Yolanda,0.0
-Tatiana Castillo,RBT,1,$0,0,0,0,0,1,1,Up,Heavy Broadcaster,Occupational,1,0,1,1,5,22,Night Owl 🦉,Jerusha,0.0
-Colleen,RBT,1,$0,0,0,0,1,0,1,Steady,Engager,Social,1,10,6,1,2,22,Night Owl 🦉,Jeffrey,1.0
-Melissa Barrera,RBT,1,$0,0,1,0,0,0,1,Down,Heavy Broadcaster,Social,0,0,2,1,2,22,Night Owl 🦉,Jerusha,0.0
-Emily Nava,RBT,1,$0,0,0,0,0,1,1,Up,Balanced,Occupational,1,0,3,1,1,23,After Hours 🌙,Razelle,0.33
+Jerusha Daniel,RBT,114,$50,0,38,28,26,22,4,Down,Pure Engager,Environmental,6,5,213,8,6,19,Evening Energy 🌆,Jamie,0.22
+Jamie Chavez,RBT,112,$50,0,38,41,33,0,3,Down,Pure Engager,Occupational,3,2,204,5,6,8,Early Bird 🐦,Jerusha,0.27
+Aafia Syed,RBT,91,$50,0,26,6,39,20,4,Down,Engager,Physical,10,3,170,14,2,17,Evening Energy 🌆,Jerusha,0.23
+Razelle Abogadie,RBT,70,$25,0,15,10,24,21,4,Up,Engager,Social,7,9,133,16,4,12,Lunch Poster 🍽️,Aafia,0.25
+Pierre,BCBA,52,$25,0,2,0,41,9,3,Up,Pure Engager,Social,0,104,94,9,3,17,Evening Energy 🌆,Aafia,0.25
+Yolanda Rodriguez,RBT,40,$15,0,1,2,30,7,4,Up,Balanced,Intellectual,6,30,89,12,3,23,After Hours 🌙,Jerusha,0.43
+Alex Arevalo,Leadership,38,$15,0,5,4,13,16,4,Up,Pure Engager,Social,2,20,71,4,4,19,Evening Energy 🌆,Jerusha,0.17
+Jeffrey Nsubuga,RBT,34,$15,0,8,5,14,7,4,Down,Broadcaster,Social,14,7,62,31,5,21,Night Owl 🦉,Jamie,0.12
+Mimi Theodore,Leadership,20,$0,0,5,6,9,0,3,Down,Balanced,Social,0,6,35,3,7,8,Early Bird 🐦,Jamie,0.44
+Kimberly Lemus,BCBA,19,$0,0,5,1,4,9,4,Up,Balanced,Intellectual,3,12,34,7,5,17,Evening Energy 🌆,Pierre,0.27
+Camila Reyes,RBT,14,$0,0,7,0,2,5,3,Down,Pure Engager,Social,0,0,18,1,0,12,Lunch Poster 🍽️,Pierre,-0.25
+Marisol Cabrera,RBT,13,$0,0,12,0,1,0,2,Down,Balanced,Intellectual,3,1,40,4,7,19,Evening Energy 🌆,Jamie,0.2
+Melitza,RBT,12,$0,0,0,10,0,2,2,Up,Pure Engager,Social,0,0,28,0,0,12,Lunch Poster 🍽️,Jamie,0.67
+Jennifer Leiva,RBT,9,$0,0,5,0,4,0,2,Down,Engager,Social,0,3,24,1,3,17,Evening Energy 🌆,Jamie,0.2
+Jessica Blanco,RBT,9,$0,0,8,1,0,0,2,Down,Balanced,Occupational,1,2,27,3,4,20,Night Owl 🦉,Jamie,0.0
+Cristabell A Harrison,RBT,8,$0,0,6,0,2,0,2,Down,Broadcaster,Intellectual,3,11,10,2,2,9,Morning Person ☀️,Aafia,0.86
+LeeAnn (HR),Admin,7,$0,0,2,2,2,1,4,Down,Balanced,Environmental,1,4,27,3,3,17,Evening Energy 🌆,Jerusha,0.4
+Maria Fernanda,RBT,7,$0,0,0,4,0,3,2,Up,Broadcaster,Social,0,7,16,6,4,21,Night Owl 🦉,Jerusha,0.12
+Laura Outland,RBT,6,$0,0,0,0,6,0,1,Steady,Pure Engager,Social,0,0,12,0,0,16,Afternoon Vibes 🌤️,Jamie,0.33
+Lizzie Maldonado,RBT,5,$0,0,1,2,2,0,3,Down,Engager,Social,0,0,10,1,1,18,Evening Energy 🌆,Jamie,0.4
+Nicole Burke,BCBA,2,$0,0,0,0,0,2,1,Up,Pure Engager,Social,0,3,2,0,0,19,Evening Energy 🌆,Razelle,1.0
+A.J. Flynn,BCBA,2,$0,0,2,0,0,0,1,Down,Broadcaster,Social,1,1,4,2,5,16,Afternoon Vibes 🌤️,Jamie,0.33
+Pamela martinez gonzalez,RBT,2,$0,0,2,0,0,0,1,Down,Pure Engager,Social,0,2,4,0,0,16,Afternoon Vibes 🌤️,Jamie,0.0
+Carla Helena,RBT,2,$0,0,2,0,0,0,1,Down,Pure Engager,Social,0,0,5,0,0,16,Afternoon Vibes 🌤️,Jamie,0.0
+Jasmine Caceres,Admin,2,$0,0,0,0,2,0,1,Steady,Pure Engager,Social,0,3,6,0,0,15,Afternoon Vibes 🌤️,Jennifer,1.0
+Tatiana Castillo,RBT,1,$0,0,0,0,0,1,1,Up,Heavy Broadcaster,Occupational,1,0,1,1,5,17,Evening Energy 🌆,Jerusha,0.0
+Colleen,RBT,1,$0,0,0,0,1,0,1,Steady,Engager,Social,1,9,6,1,2,17,Evening Energy 🌆,Jeffrey,1.0
+Melissa Barrera,RBT,1,$0,0,1,0,0,0,1,Down,Heavy Broadcaster,Social,0,0,2,1,2,17,Evening Energy 🌆,Jerusha,0.0
+Emily Nava,RBT,1,$0,0,0,0,0,1,1,Up,Balanced,Occupational,1,0,3,1,1,18,Evening Energy 🌆,Aafia,0.33
